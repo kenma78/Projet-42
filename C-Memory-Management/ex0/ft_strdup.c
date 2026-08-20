@@ -6,7 +6,7 @@
 /*   By: keyeh <keyeh@learner.42.tech>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/10 18:04:32 by keyeh             #+#    #+#             */
-/*   Updated: 2026/08/11 10:05:57 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/08/16 17:05:39 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ char	*ft_strdup(char *src)
 
 	len = 0;
 	i = 0;
+	if (src == NULL)
+		return (NULL);
 	while (src[len] != '\0')
 	{
 		len++;
@@ -43,4 +45,4 @@ int	main()
 	printf("%s", res);
 	free(res);
 }
-*/	
+*/

@@ -5,85 +5,122 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: keyeh <keyeh@learner.42.tech>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/13 10:27:53 by keyeh             #+#    #+#             */
-/*   Updated: 2026/08/13 12:54:00 by keyeh            ###   ########.fr       */
+/*   Created: 2026/08/15 15:53:40 by keyeh             #+#    #+#             */
+/*   Updated: 2026/08/15 18:33:09 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_nb_sep(char *str, char *charset)
+#include <stdlib.h>
+
+int	is_charset(int c, char *charset)
 {
 	int	i;
-	int	j;
-	int	sep;
-	int	val;
 
 	i = 0;
-	j = 0;
-	val = 1;
-	nb = 0;
-	while (charset[j] != '\0')
+	while (charset[i] != '\0')
 	{
-		while (str[i] != '\0')
-		{
-			if (str[i] == str[j])
-				nb++;
-			i++;
-		}
-		i = 0;
-		j++;
+		if (c == charset[i])
+			return (1);
+		i++;
 	}
-	return (nb);
+	return (0);
 }
 
-int	ft_char_word(int i, char *str, char *charset)
+int	ft_wc(char *str, char *charset)
 {
+	int	i;
+	int	word;
 	int	count;
-	int	j;
 
+	word = 0;
+	i = 0;
 	count = 0;
-	j = 0;
-	while (str[i] != '\0' && str[i] == charset[j])
-	{
-		j++;
-		if (charset[j] == '\0')
-		{
-			i++;
-			j = 0;
-		}
-	}
 	while (str[i] != '\0')
 	{
-		j = 0;
-		while (str[i] != charset[j] && str[i] != '\0')
-			j++;
-		if (charset[j] != '\0')
-			return (count);
-		count++;
+		if ((is_charset(str[i], charset) == 0) && word == 0)
+		{
+			count++;
+			word = 1;
+		}
+		else if ((is_charset(str[i], charset) == 1))
+			word = 0;
 		i++;
 	}
 	return (count);
 }
 
+int	ft_lenw(int *i, char *str, char *charset)
+{
+	int	count;
+
+	while ((str[*i] != '\0') && (is_charset(str[*i], charset) == 1))
+		(*i)++;
+	count = 0;
+	while ((str[*i] != '\0') && (is_charset(str[*i], charset) == 0))
+	{
+		(*i)++;
+		count++;
+	}
+	return (count);
+}
+
+void	ft_copy(char *str, char *res, int start, int lenw)
+{
+	int	i;
+
+	i = 0;
+	while (i < lenw)
+	{
+		res[i] = str[start];
+		start++;
+		i++;
+	}
+	res[lenw] = '\0';
+}
+
 char	**ft_split(char *str, char *charset)
 {
-	int		nbm;
-	int		c;
-	int		nbc;
-	int		temp;
-	char	**res
+	int		nb;
+	char	**res;
+	int		i;
+	int		j;
+	int		lenw;
 
-	nbm = ft_nb_sep(str, charset)
-	nbm++;
-	res = malloc((nbm + 1) * sizeof(char *));
-	c = 0;
-	temp = 0;
-	nbc = 0;
-	while (c < nbm)
+	nb = ft_wc(str, charset);
+	res = malloc((nb + 1) * sizeof(char *));
+	if (res == NULL)
+		return (NULL);
+	res[nb] = NULL;
+	j = 0;
+	i = 0;
+	while (j < nb)
 	{
-		nbc = ft_char_word(temp, str, charset);
-		res[c] = malloc((nbc + 1) * sizeof(char));
-		c++;
-		temp += nbc;
+		lenw = ft_lenw(&i, str, charset);
+		res[j] = malloc((lenw + 1) * sizeof (char));
+		if (res[j] == NULL)
+			return (NULL);
+		ft_copy(str, res[j], i - lenw, lenw);
+		j++;
 	}
-	res[c] = NULL;
+	return (res);
 }
+/*
+int main()
+{
+	#include <stdio.h>
+	char	str[] = "Pomme Poire-Banane&-Fruit";
+	char	charset[] = " -&";
+	char **res;
+	int i;
+
+	res = ft_split(str, charset);
+	if (res == NULL)
+		printf("NULL");
+	i = 0;
+	while(res[i] != NULL)
+	{
+		printf("%s ", res[i]);
+		i++;
+	}
+}
+*/	

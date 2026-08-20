@@ -6,7 +6,7 @@
 /*   By: keyeh <keyeh@learner.42.tech>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 14:10:15 by keyeh             #+#    #+#             */
-/*   Updated: 2026/08/12 12:29:26 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/08/16 17:12:27 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include <stdlib.h>
@@ -74,7 +74,6 @@ int	ft_len_calc(int size, char **strs, char *sep)
 char	*ft_strjoin(int size, char **strs, char *sep)
 {
 	char	*res;
-	int		i;
 	int		len;
 
 	if (size == 0)
