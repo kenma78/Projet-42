@@ -6,11 +6,12 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:35:49 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/07 17:50:28 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/09 20:02:26 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+
 size_t	strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	taille;
@@ -25,9 +26,11 @@ size_t	strlcpy(char *dst, const char *src, size_t dstsize)
 	taille = lend + lens;
 	while (lend < dstsize)
 	{
-		dst[lend] = src[i]
+		dst[lend] = src[i];
 		i++;
 		lend++;
 	}
 	return taille
 }
+
+int	main()

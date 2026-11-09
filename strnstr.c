@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 12:19:41 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/06 16:11:31 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/09 19:59:28 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,16 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	{
 		start = i;
 		temp = 0;
-		while ((i + temp) < len && big[i + temp] == little[temp] && little[temp] != '\0')
-            temp++;
-        if (temp == nl)
-            return ((char *)&big[start]);
-        i++;
-    }
-    return (NULL);
+		while ((i + temp) < len && big[i + temp] == little[temp]
+			&& little[temp] != '\0')
+			temp++;
+		if (temp == nl)
+			return ((char *)&big[start]);
+		i++;
+	}
+	return (NULL);
 }
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
     char *big = "Hello world";
@@ -43,4 +44,4 @@ int main(void)
 
     printf("%s\n", result);
     return (0);
-}
+}*/

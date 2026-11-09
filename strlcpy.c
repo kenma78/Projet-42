@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:40:03 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/07 17:34:42 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/09 20:00:35 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 	dst[i] = '\0';
 	return (srclen);
 }
-#include <stdio.h>
-
+/*#include <stdio.h>
 int main(void)
 {
     char dst[10];
@@ -37,4 +36,4 @@ int main(void)
     printf("%zu\n", ft_strlcpy(dst, "Hello", 10));
     printf("%s\n", dst);
     return (0);
-}
+}*/
