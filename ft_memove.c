@@ -1,34 +1,52 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   strncmp.c                                          :+:      :+:    :+:   */
+/*   memove.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/06 12:08:59 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/06 12:37:09 by keyeh            ###   ########.fr       */
+/*   Created: 2026/11/13 14:43:24 by keyeh             #+#    #+#             */
+/*   Updated: 2026/11/13 15:28:31 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-int	ft_strncmp(const char *first, const char *second, size_t length )
+void	*ft_memmove(void *dst, const void *src, size_t len)
 {
+	unsigned char		*d;
+	const unsigned char	*s;
+
 	size_t (i) = 0;
-	while ((i < length) && (first[i] != '\0') && (second[i] != '\0')
-		&& (first[i] == second[i]))
-		i++;
-	if (i == length)
-		return (0);
-	if (first[i] != second[i])
-		return (first[i] - second[i]);
-	return (0);
+	s = src;
+	d = dst;
+	if (s <= d)
+	{
+		while (len > 0)
+		{
+			len--;
+			d[len] = s[len];
+		}
+	}
+	else
+	{
+		while (i < len)
+		{
+			d[i] = s[i];
+			i++;
+		}
+	}
+	return (dst);
 }
 /*#include <stdio.h>
-int main()
+int main (void)
 {
-	char s1[] = "Bon";ss
-	char s2[] = "Bonjour";
+	char	a[] = "abcdef";
+	char	b[] = "abcdef";
 
-	printf("%d", ft_strncmp(s1, s2, 5));
+	ft_memmove(a + 2, a, 4);
+	ft_memmove(b, b + 2, 4);
+	printf("%s\n", a);
+	printf("%s\n", b);
+	return (0);
 }*/

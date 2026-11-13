@@ -1,36 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   strlcat.c                                          :+:      :+:    :+:   */
+/*   memset.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/07 17:35:49 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/09 20:02:26 by keyeh            ###   ########.fr       */
+/*   Created: 2026/11/13 13:31:02 by keyeh             #+#    #+#             */
+/*   Updated: 2026/11/13 14:41:42 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-size_t	strlcpy(char *dst, const char *src, size_t dstsize)
+void	*ft_memset(void *b, int c, size_t len)
 {
-	size_t	taille;
+	unsigned char	*s;
 
-	size_t (lend) = 0;
-	size_t (lens) = 0;
 	size_t (i) = 0;
-	while (dst[lend] != '\0')
-		lend++;
-	while (src[lens] != '\0')
-		lens++;
-	taille = lend + lens;
-	while (lend < dstsize)
+	s = b;
+	while (i < len)
 	{
-		dst[lend] = src[i];
+		s[i] = c;
 		i++;
-		lend++;
 	}
-	return taille
+	return (b);
 }
+/*#include <stdio.h>
 
-int	main()
+int	main(void)
+{
+	char	b[10] = "abcdefghi";
+
+	ft_memset(b, 'x', 4);
+	printf("ft_memset : %s\n", b);
+	return (0);
+}*/
