@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 18:37:16 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 19:10:18 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/13 19:11:07 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	res[i] = '\0';
 	return (res);
 }
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	printf("%s", ft_strtrim("xxyBonjour xyx", "xy"));
-}
+}*/
