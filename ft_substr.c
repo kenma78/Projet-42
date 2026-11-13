@@ -6,37 +6,37 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:03:33 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 17:46:17 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/13 19:02:28 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include "libft.h"
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_strtrim(char const *s1, char const *set)
 {
 	char	*res;
 
 	size_t (i) = 0;
-	if (!s)
+	size_t (start) = 0;
+	size_t (end) = ft_strlen(s1);
+	if (!s1 || !set)
 		return (NULL);
-	if (start >= ft_strlen(s))
-		return (ft_strdup(""));
-	if (len > ft_strlen(s) - start)
-		len = ft_strlen(s) - start;
-	res = malloc((len + 1) * sizeof(char));
+	while (s1[start] && ft_strchr(set, s1[start]))
+		start++;
+	while (end > start && ft_strchr(set, s1[end - 1]))
+		end--;
+	res = malloc((end - start + 1) * sizeof(char));
 	if (!res)
 		return (NULL);
-	while (i < len)
-	{
-		res[i] = s[start + i];
-		i++;
-	}
+	while (start < end)
+		res[i++] = s1[start++];
 	res[i] = '\0';
 	return (res);
 }
-#include <stdio.h>
+}
+/*#include <stdio.h>
 int main(void)
 {
 	printf("%s", ft_substr("Bonjour", 1, 5));
-}
+}*/
