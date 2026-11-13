@@ -6,11 +6,12 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 16:25:51 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 16:42:57 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/13 17:16:39 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "libft.h"
 
 char	*ft_strdup(const char *s1)
 {

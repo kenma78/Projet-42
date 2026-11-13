@@ -6,11 +6,12 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 16:12:53 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 16:25:58 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/13 17:16:04 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "libft.h"
 
 void	*ft_calloc(size_t count, size_t size)
 {
