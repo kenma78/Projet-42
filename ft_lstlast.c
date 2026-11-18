@@ -22,7 +22,7 @@ t_list	*ft_lstlast(t_list *lst)
 	}
 	return (lst);
 }
-#include <stdio.h>
+/*#include <stdio.h>
 int	main(void)
 {
 	t_list	*head;
@@ -31,4 +31,4 @@ int	main(void)
 	ft_lstadd_front(&head, ft_lstnew("b"));
 	printf("%s\n", (char *)ft_lstlast(head)->content);
 	return (0);
-}
+}*/
