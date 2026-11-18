@@ -34,7 +34,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 	res[i] = '\0';
 	return (res);
 }
-}
 /*#include <stdio.h>
 int main(void)
 {
