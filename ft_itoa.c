@@ -13,7 +13,7 @@
 #include "libft.h"
 #include <stdlib.h>
 
-int	ft_taille(long a)
+static int	ft_taille(long a)
 {
 	int (taille) = 0;
 	if (a < 0)

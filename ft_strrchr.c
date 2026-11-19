@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 11:44:07 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 17:17:02 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 21:55:14 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*ft_strrchr(const char *s, int c)
 	{
 		i++;
 	}
-	while (i >= 0 && s[i] != c)
+	while (i >= 0 && s[i] != (char)c)
 	{
 		i--;
 	}
@@ -31,6 +31,5 @@ char	*ft_strrchr(const char *s, int c)
 /*int main(void)
 {
 	const char s[] = "Bonjour bip boup";
-	int a = '0';
-	printf("%s", ft_strrchr(s, a));
+	printf("%s", ft_strrchr(s, 'B'));
 }*/

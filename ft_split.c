@@ -6,21 +6,21 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 19:15:11 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/14 17:39:57 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 22:14:06 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include "libft.h"
 
-int	is_sep(char c, char sep)
+static int	is_sep(char c, char sep)
 {
 	if (c == sep)
 		return (1);
 	return (0);
 }
 
-size_t	ft_wc(char const *str, char c)
+static size_t	ft_wc(char const *str, char c)
 {
 	size_t (i) = 0;
 	size_t (word) = 0;
@@ -39,7 +39,7 @@ size_t	ft_wc(char const *str, char c)
 	return (count);
 }
 
-size_t	ft_lenw(size_t *i, char const *str, char c)
+static size_t	ft_lenw(size_t *i, char const *str, char c)
 {
 	size_t (count) = 0;
 	while ((is_sep(str[*i], c) == 1) && str[*i] != '\0')
@@ -52,7 +52,7 @@ size_t	ft_lenw(size_t *i, char const *str, char c)
 	return (count);
 }
 
-void	ft_write(char const *str, size_t lenw, size_t start, char *res)
+static void	ft_write(char const *str, size_t lenw, size_t start, char *res)
 {
 	size_t (i) = 0;
 	while (i < lenw)

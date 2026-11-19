@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:40:03 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 17:16:45 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 22:02:53 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 		srclen++;
 	if (size == 0)
 		return (srclen);
-	while (src[i] != '\0' && i < size)
+	while (src[i] != '\0' && i < size - 1)
 	{
 		dst[i] = src[i];
 		i++;

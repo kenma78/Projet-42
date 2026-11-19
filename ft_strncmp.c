@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 12:08:59 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 17:16:55 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 21:58:52 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_strncmp(const char *first, const char *second, size_t length )
 	if (i == length)
 		return (0);
 	if (first[i] != second[i])
-		return (first[i] - second[i]);
+		return ((unsigned char) first[i] - (unsigned char) second[i]);
 	return (0);
 }
 /*#include <stdio.h>
