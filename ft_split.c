@@ -6,19 +6,24 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 19:15:11 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/19 22:14:06 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 22:48:24 by keyeh            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/13 19:15:11 by keyeh             #+#    #+#             */
+/*   Updated: 2026/11/19 22:50:00 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include "libft.h"
-
-static int	is_sep(char c, char sep)
-{
-	if (c == sep)
-		return (1);
-	return (0);
-}
 
 static size_t	ft_wc(char const *str, char c)
 {
@@ -27,12 +32,12 @@ static size_t	ft_wc(char const *str, char c)
 	size_t (count) = 0;
 	while (str[i] != '\0')
 	{
-		if ((is_sep(str[i], c) == 0) && word == 0)
+		if (str[i] != c && word == 0)
 		{
 			word = 1;
 			count++;
 		}
-		else if (is_sep(str[i], c) == 1)
+		else if (str[i] == c)
 			word = 0;
 		i++;
 	}
@@ -42,9 +47,9 @@ static size_t	ft_wc(char const *str, char c)
 static size_t	ft_lenw(size_t *i, char const *str, char c)
 {
 	size_t (count) = 0;
-	while ((is_sep(str[*i], c) == 1) && str[*i] != '\0')
+	while (str[*i] == c && str[*i] != '\0')
 		(*i)++;
-	while ((is_sep(str[*i], c) == 0) && str[*i] != '\0')
+	while (str[*i] != c && str[*i] != '\0')
 	{
 		count++;
 		(*i)++;
@@ -64,6 +69,17 @@ static void	ft_write(char const *str, size_t lenw, size_t start, char *res)
 	res[lenw] = '\0';
 }
 
+static char	**ft_free(char **res, size_t j)
+{
+	while (j > 0)
+	{
+		j--;
+		free(res[j]);
+	}
+	free(res);
+	return (NULL);
+}
+
 char	**ft_split(char const *s, char c)
 {
 	char	**res;
@@ -72,17 +88,19 @@ char	**ft_split(char const *s, char c)
 	size_t (i) = 0;
 	size_t (j) = 0;
 	size_t (lenw) = 0;
+	if (!s)
+		return (NULL);
 	wc = ft_wc(s, c);
-	res = malloc ((wc + 1) * sizeof (char *));
+	res = malloc((wc + 1) * sizeof(char *));
 	if (!res)
 		return (NULL);
 	res[wc] = NULL;
 	while (j < wc)
 	{
 		lenw = ft_lenw(&i, s, c);
-		res[j] = malloc ((lenw + 1) * sizeof(char));
+		res[j] = malloc((lenw + 1) * sizeof(char));
 		if (!res[j])
-			return (NULL);
+			return (ft_free(res, j));
 		ft_write(s, lenw, i - lenw, res[j]);
 		j++;
 	}

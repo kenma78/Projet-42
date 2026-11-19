@@ -6,7 +6,7 @@
 /*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 18:37:16 by keyeh             #+#    #+#             */
-/*   Updated: 2026/11/13 19:12:06 by keyeh            ###   ########.fr       */
+/*   Updated: 2026/11/19 22:50:03 by keyeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,10 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 	size_t (i) = 0;
 	size_t (start) = 0;
-	size_t (end) = ft_strlen(s1);
+	size_t (end) = 0;
 	if (!s1 || !set)
 		return (NULL);
+	end = ft_strlen(s1);
 	while (s1[start] && ft_strchr(set, s1[start]) != NULL)
 		start++;
 	while (end > start && ft_strchr(set, s1[end - 1]) != NULL)

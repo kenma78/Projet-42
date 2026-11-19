@@ -72,6 +72,3 @@ Pour utiliser la librairie dans un programme, la compiler avec celui-ci : cc -Wa
 
 - Pages de manuel Linux (man)
 - libftTester : https://github.com/Tripouille/libftTester
-- Francinette: https://github.com/xicodomingues/francinette
-- libft-war-machine: https://github.com/0x050f/libft-war-machine
-- libft_file_checker: https://github.com/Nuno-Jesus/libft_file_checker
