@@ -63,10 +63,10 @@
 
 ## Instructions
 
-Pour compiler le code, lancer make dans le terminal. Cela crée une librairie appelée libft.a.
-Pour supprimer les fichiers objets et la librairie, lancer respectivement make clean et make fclean.
-Pour tout recompiler, lancer make re.
-Pour utiliser la librairie dans un programme, la compiler avec celui-ci : cc -Wall -Wextra -Werror main.c libft.a.
+- Pour compiler le code, lancer make dans le terminal. Cela crée une librairie appelée libft.a.
+- Pour supprimer les fichiers objets et la librairie, lancer respectivement make clean et make fclean.
+- Pour tout recompiler, lancer make re.
+- Pour utiliser la librairie dans un programme, la compiler avec celui-ci : cc -Wall -Wextra -Werror main.c libft.a.
 
 ## Ressources
 
