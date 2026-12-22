@@ -1,0 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strrchr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: keyeh <evan.yeh@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/06 11:44:07 by keyeh             #+#    #+#             */
+/*   Updated: 2026/11/19 21:55:14 by keyeh            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdio.h>
+#include "libft.h"
+
+char	*ft_strrchr(const char *s, int c)
+{
+	int (i) = 0;
+	while (s[i] != '\0')
+	{
+		i++;
+	}
+	while (i >= 0 && s[i] != (char)c)
+	{
+		i--;
+	}
+	if (i == -1)
+		return (NULL);
+	return ((char *)&s[i]);
+}
+/*int main(void)
+{
+	const char s[] = "Bonjour bip boup";
+	printf("%s", ft_strrchr(s, 'B'));
+}*/
